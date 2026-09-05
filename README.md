@@ -1,5 +1,16 @@
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
+## Estructura de la app
+
+Este proyecto sirve dos cosas desde el mismo Next.js:
+
+- **Web pública de RY Forest** (empresa de servicios forestales y jardinería en Girona): páginas de marketing en `src/app/(marketing-es)` (español, sin prefijo: `/`, `/servicios`, `/blog`...) y `src/app/(marketing-ca)/ca` (catalán: `/ca`, `/ca/serveis`, `/ca/blog`...). El contenido (servicios, blog, FAQ, proyectos) vive en `src/content/`.
+- **Panel de gestión (Atlas CRM)**: presupuestos, facturas, clientes y proyectos internos, bajo `src/app/(dashboard)` y protegido por sesión (`/login`, `/dashboard`, `/clientes`, `/presupuestos`, `/facturas`, `/configuracion`).
+
+`src/proxy.ts` (middleware) solo exige sesión para las rutas del panel de gestión; toda página fuera de esos prefijos es pública.
+
+Antes de publicar la web, revisar los `TODO` marcados en `src/content/` (razón social/NIF en `legal.ts`, reseñas de ejemplo en `testimonials.ts`, proyectos ilustrativos en `projects.ts`) y configurar `RESEND_API_KEY` para que el formulario de `/contacto` envíe los leads por email.
+
 ## Getting Started
 
 First, run the development server:

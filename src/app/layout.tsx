@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import { Geist, Geist_Mono } from 'next/font/google'
+import { headers } from 'next/headers'
 import './globals.css'
 
 const geistSans = Geist({
@@ -17,9 +18,12 @@ export const metadata: Metadata = {
   description: 'Sistema profesional de presupuestos, facturas y proyectos para empresas de piscinas y reformas.',
 }
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
+  const pathname = (await headers()).get('x-pathname') ?? ''
+  const lang = pathname === '/ca' || pathname.startsWith('/ca/') ? 'ca' : 'es'
+
   return (
-    <html lang="es" className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}>
+    <html lang={lang} className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}>
       <body className="min-h-full">{children}</body>
     </html>
   )

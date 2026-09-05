@@ -1,5 +1,51 @@
 // Templates HTML de email — diseño premium tipo Linear/Stripe
 
+export function contactoLeadEmailHTML({
+  nombre,
+  telefono,
+  email,
+  servicio,
+  mensaje,
+}: {
+  nombre: string
+  telefono: string
+  email: string
+  servicio?: string
+  mensaje?: string
+}) {
+  return `<!DOCTYPE html>
+<html lang="es">
+<head><meta charset="UTF-8"><title>Nueva solicitud de presupuesto — RY Forest</title></head>
+<body style="margin:0;padding:0;background:#f4f4f5;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;">
+  <table width="100%" cellpadding="0" cellspacing="0" style="background:#f4f4f5;padding:40px 0;">
+    <tr><td align="center">
+      <table width="560" cellpadding="0" cellspacing="0" style="background:#ffffff;border-radius:12px;border:1px solid #e4e4e7;overflow:hidden;">
+        <tr><td style="background:#14532d;padding:28px 40px;">
+          <span style="color:#ffffff;font-size:20px;font-weight:700;">RY Forest</span>
+          <span style="float:right;color:#bbf7d0;font-size:13px;">Nueva solicitud web</span>
+        </td></tr>
+        <tr><td style="padding:40px;">
+          <h1 style="margin:0 0 20px;font-size:22px;font-weight:700;color:#09090b;">Nueva solicitud de presupuesto</h1>
+          <table width="100%" cellpadding="0" cellspacing="0" style="background:#f4f4f5;border-radius:8px;">
+            <tr><td style="padding:20px 24px;">
+              <p style="margin:0 0 10px;font-size:14px;color:#27272a;"><strong>Nombre:</strong> ${nombre}</p>
+              <p style="margin:0 0 10px;font-size:14px;color:#27272a;"><strong>Teléfono:</strong> ${telefono}</p>
+              <p style="margin:0 0 10px;font-size:14px;color:#27272a;"><strong>Email:</strong> ${email}</p>
+              ${servicio ? `<p style="margin:0 0 10px;font-size:14px;color:#27272a;"><strong>Servicio:</strong> ${servicio}</p>` : ''}
+              ${mensaje ? `<p style="margin:10px 0 0;font-size:14px;color:#27272a;white-space:pre-wrap;"><strong>Mensaje:</strong><br>${mensaje}</p>` : ''}
+            </td></tr>
+          </table>
+        </td></tr>
+        <tr><td style="background:#f4f4f5;border-top:1px solid #e4e4e7;padding:16px 40px;text-align:center;">
+          <p style="margin:0;font-size:12px;color:#a1a1aa;">Formulario de contacto de ryforest.es</p>
+        </td></tr>
+      </table>
+    </td></tr>
+  </table>
+</body>
+</html>`
+}
+
 export function presupuestoEmailHTML({
   clienteNombre,
   empresaNombre,
