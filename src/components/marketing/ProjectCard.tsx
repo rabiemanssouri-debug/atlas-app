@@ -1,5 +1,5 @@
-import { ServiceIcon } from './icon-map'
 import { getServiceById } from '@/content/services'
+import { ImageBlock } from './ImageBlock'
 import type { Lang, ProjectCase } from '@/types/marketing'
 
 export function ProjectCard({ lang, project }: { lang: Lang; project: ProjectCase }) {
@@ -11,9 +11,7 @@ export function ProjectCard({ lang, project }: { lang: Lang; project: ProjectCas
 
   return (
     <article className="overflow-hidden rounded-xl border border-[var(--color-border)] bg-white">
-      <div className="flex h-36 items-center justify-center bg-gradient-to-br from-green-800 to-green-950 text-white">
-        {service && <ServiceIcon name={service.icon} className="h-10 w-10 opacity-90" />}
-      </div>
+      <ImageBlock iconName={service?.icon} seedKey={project.id} className="h-40" />
       <div className="p-6">
         <p className="text-xs font-semibold uppercase tracking-wide text-green-800">
           {project.location[lang]}

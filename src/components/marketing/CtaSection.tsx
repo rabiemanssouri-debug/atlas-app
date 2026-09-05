@@ -1,5 +1,6 @@
 import { Phone, MessageCircle, Mail } from 'lucide-react'
 import { CONTACT, UI, whatsappHref } from '@/content/site'
+import { PineSkyline } from './decorative'
 import type { Lang } from '@/types/marketing'
 import Link from 'next/link'
 
@@ -16,8 +17,9 @@ export function CtaSection({
 }) {
   const ui = UI[lang]
   return (
-    <section className="bg-green-900 py-16 text-white">
-      <div className="mx-auto max-w-4xl px-4 text-center sm:px-6">
+    <section className="relative overflow-hidden bg-green-900 py-16 text-white">
+      <PineSkyline className="pointer-events-none absolute inset-x-0 bottom-0 h-24 w-full text-green-950/60" />
+      <div className="relative mx-auto max-w-4xl px-4 text-center sm:px-6">
         <h2 className="text-2xl font-bold sm:text-3xl">{title}</h2>
         {subtitle && <p className="mx-auto mt-3 max-w-2xl text-green-100">{subtitle}</p>}
         <div className="mt-8 flex flex-wrap items-center justify-center gap-3">

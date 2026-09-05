@@ -4,7 +4,7 @@ import { Breadcrumbs } from '../Breadcrumbs'
 import { ContentSections } from '../ContentSections'
 import { FaqAccordion } from '../FaqAccordion'
 import { CtaSection } from '../CtaSection'
-import { ServiceIcon } from '../icon-map'
+import { ImageBlock } from '../ImageBlock'
 import { getServiceById, SERVICES } from '@/content/services'
 import { UI, SITE_URL } from '@/content/site'
 import { serviceSchema, faqPageSchema } from '@/lib/schema'
@@ -28,11 +28,12 @@ export function ServiceDetailTemplate({ lang, service }: { lang: Lang; service: 
         ]}
       />
 
-      <header className="mx-auto max-w-3xl px-4 pb-2 pt-8 sm:px-6">
-        <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-green-50 text-green-800">
-          <ServiceIcon name={service.icon} className="h-6 w-6" />
-        </div>
-        <h1 className="mt-4 text-3xl font-bold text-zinc-900 sm:text-4xl">{service.title[lang]}</h1>
+      <div className="mx-auto max-w-3xl px-4 pt-6 sm:px-6">
+        <ImageBlock iconName={service.icon} seedKey={service.id} className="h-48 rounded-xl sm:h-56" />
+      </div>
+
+      <header className="mx-auto max-w-3xl px-4 pb-2 pt-6 sm:px-6">
+        <h1 className="text-3xl font-bold text-zinc-900 sm:text-4xl">{service.title[lang]}</h1>
         <p className="mt-4 text-lg leading-relaxed text-zinc-600">{service.aeoAnswer[lang]}</p>
       </header>
 

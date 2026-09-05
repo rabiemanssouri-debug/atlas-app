@@ -10,6 +10,7 @@ import { TestimonialsSection } from '../TestimonialsSection'
 import { ProjectCard } from '../ProjectCard'
 import { CtaSection } from '../CtaSection'
 import { PROJECTS } from '@/content/projects'
+import { PineSkyline } from '../decorative'
 import type { Lang } from '@/types/marketing'
 
 const TRUST_ICONS = [ShieldCheck, Award, Users, FlameIcon]
@@ -54,8 +55,13 @@ export function HomeTemplate({ lang }: { lang: Lang }) {
   return (
     <>
       {/* Hero */}
-      <section className="border-b border-[var(--color-border)] bg-gradient-to-b from-green-950 to-green-900 text-white">
-        <div className="mx-auto max-w-6xl px-4 py-20 text-center sm:px-6 sm:py-28">
+      <section className="relative overflow-hidden border-b border-[var(--color-border)] bg-gradient-to-b from-green-950 to-green-900 text-white">
+        <PineSkyline className="pointer-events-none absolute inset-x-0 bottom-0 h-28 w-full text-black/15 sm:h-40" />
+        <PineSkyline
+          count={14}
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-20 w-full text-green-950/70 sm:h-28"
+        />
+        <div className="relative mx-auto max-w-6xl px-4 py-20 text-center sm:px-6 sm:py-28">
           <h1 className="text-3xl font-bold leading-tight sm:text-5xl">{t.h1}</h1>
           <p className="mx-auto mt-5 max-w-2xl text-base text-green-100 sm:text-lg">{t.subtitle}</p>
           <div className="mt-9 flex flex-wrap items-center justify-center gap-3">
