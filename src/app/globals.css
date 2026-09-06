@@ -17,6 +17,12 @@
   --color-success: #16a34a;
   --color-warning: #d97706;
   --color-destructive: #dc2626;
+
+  /* RY Forest — marca */
+  --color-ry-green: #0f2f22;
+  --color-ry-green-light: #163d2b;
+  --color-ry-gold: #c9a45c;
+  --color-ry-cream: #f6f3ea;
 }
 
 :root {
@@ -70,3 +76,30 @@ body {
   from { opacity: 0; transform: translateY(4px); }
   to   { opacity: 1; transform: translateY(0); }
 }
+
+/* Tipografía de artículos de blog / páginas legales */
+.ry-prose {
+  max-width: 68ch;
+  line-height: 1.75;
+  color: #27272a;
+}
+.ry-prose h2 {
+  font-size: 1.375rem;
+  font-weight: 700;
+  margin: 2.25rem 0 0.75rem;
+  color: var(--color-ry-green);
+}
+.ry-prose h3 {
+  font-size: 1.125rem;
+  font-weight: 700;
+  margin: 1.5rem 0 0.5rem;
+  color: var(--color-ry-green);
+}
+.ry-prose p { margin: 0 0 1rem; }
+.ry-prose ul, .ry-prose ol { margin: 0 0 1rem; padding-left: 1.25rem; }
+.ry-prose li { margin-bottom: 0.4rem; }
+.ry-prose a { color: var(--color-ry-green); text-decoration: underline; text-underline-offset: 2px; }
+.ry-prose strong { color: #18181b; }
+.ry-prose table { width: 100%; border-collapse: collapse; margin: 0 0 1.5rem; font-size: 0.9rem; }
+.ry-prose th, .ry-prose td { border: 1px solid #e4e4e7; padding: 0.5rem 0.75rem; text-align: left; }
+.ry-prose th { background: var(--color-ry-cream); }
