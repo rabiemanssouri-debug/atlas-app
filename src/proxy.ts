@@ -1,7 +1,35 @@
 import { createServerClient } from '@supabase/ssr'
 import { NextResponse, type NextRequest } from 'next/server'
 
+// Solo el panel de gestión interno (Atlas) requiere sesión. La web pública
+// de RY Forest (home, /servicios, /blog, /contacto, etc.) queda siempre
+// accesible sin login.
+const PROTECTED_PREFIXES = [
+  '/dashboard',
+  '/clientes',
+  '/facturas',
+  '/presupuestos',
+  '/proyectos',
+  '/configuracion',
+]
+const AUTH_PAGES = ['/login', '/registro']
+
 export async function proxy(request: NextRequest) {
+  const { pathname } = request.nextUrl
+
+  const isProtected = PROTECTED_PREFIXES.some(
+    (r) => pathname === r || pathname.startsWith(`${r}/`)
+  )
+  const isAuthPage = AUTH_PAGES.includes(pathname)
+
+  // La web pública (marketing, blog, legales, API de contacto...) no
+  // necesita saber si hay sesión: evitamos crear el cliente de Supabase para
+  // que esas páginas sigan funcionando aunque Supabase esté mal configurado
+  // o caído, y para no pagar el coste de esa llamada en tráfico público.
+  if (!isProtected && !isAuthPage) {
+    return NextResponse.next()
+  }
+
   let supabaseResponse = NextResponse.next({ request })
 
   const supabase = createServerClient(
@@ -26,20 +54,13 @@ export async function proxy(request: NextRequest) {
   // getSession lee la cookie localmente sin llamada de red
   const { data: { session } } = await supabase.auth.getSession()
 
-  const { pathname } = request.nextUrl
-
-  const publicRoutes = ['/', '/login', '/registro', '/auth/callback', '/setup']
-  const isPublic = publicRoutes.some(r =>
-    pathname === r || pathname.startsWith('/p/') || pathname.startsWith('/f/') || pathname.startsWith('/api/')
-  )
-
-  if (!session && !isPublic) {
+  if (!session && isProtected) {
     const url = request.nextUrl.clone()
     url.pathname = '/login'
     return NextResponse.redirect(url)
   }
 
-  if (session && (pathname === '/login' || pathname === '/registro')) {
+  if (session && isAuthPage) {
     const url = request.nextUrl.clone()
     url.pathname = '/dashboard'
     return NextResponse.redirect(url)
